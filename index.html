@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>حِرفي | منصة الحرفيين السوريين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: #f5f7fb; color: #1e293b; line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        #app { width: 100%; max-width: 1200px; background: white; border-radius: 48px; box-shadow: 0 25px 80px -15px rgba(0,0,0,0.2); overflow: hidden; padding: 24px; transition: all 0.3s; }
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5rem; margin-bottom: 8px; background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 32px; }
+        .btn { display: inline-block; padding: 16px 32px; border-radius: 60px; border: none; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; text-align: center; background: #f1f5f9; color: #1e293b; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05); }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; box-shadow: 0 10px 20px -5px #2563eb80; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -5px #2563eb; }
+        .btn-outline { background: transparent; border: 2px solid #2563eb; color: #2563eb; }
+        .btn-outline:hover { background: #2563eb; color: white; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-block { width: 100%; }
+        .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0; }
+        .choice-card { background: white; border-radius: 32px; padding: 40px 24px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.3s; box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1); }
+        .choice-card:hover { transform: translateY(-8px); border-color: #2563eb; box-shadow: 0 20px 30px -10px #2563eb80; }
+        .choice-card i { font-size: 4rem; background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .choice-card h3 { font-size: 2rem; margin-bottom: 12px; }
+        .choice-card p { color: #64748b; }
+        .form-group { margin-bottom: 24px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #334155; }
+        input, select, textarea { width: 100%; padding: 16px 20px; border: 2px solid #e2e8f0; border-radius: 30px; font-size: 1rem; transition: all 0.3s; background: white; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px #2563eb20; }
+        input[type="file"] { padding: 10px; background: #f9f9f9; }
+        .craftsmen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+        .craft-card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 10px 25px -10px rgba(0,0,0,0.1); border: 1px solid #f0f0f0; transition: all 0.3s; }
+        .craft-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -10px #2563eb40; }
+        .craft-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 20px; margin-bottom: 16px; }
+        .craft-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+        .craft-meta { display: flex; align-items: center; gap: 8px; color: #2563eb; font-weight: 600; margin: 8px 0; }
+        .craft-meta i { font-size: 1rem; }
+        .rating { color: #f59e0b; margin: 8px 0; font-weight: 600; }
+        .contact-btn { background: #2563eb; color: white; border: none; padding: 12px; border-radius: 60px; width: 100%; font-weight: 600; cursor: pointer; transition: background 0.3s; margin-top: 12px; }
+        .contact-btn:hover { background: #1d4ed8; }
+        .search-bar { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+        .search-bar select, .search-bar input { flex: 1; min-width: 200px; }
+        .search-bar button { padding: 0 32px; border-radius: 60px; border: none; background: #2563eb; color: white; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .payment-card { background: #f8fafc; border-radius: 32px; padding: 32px; text-align: center; margin: 32px 0; border: 2px dashed #2563eb; }
+        .syriatel-number { font-size: 2.5rem; font-weight: 800; color: #2563eb; letter-spacing: 2px; margin: 20px 0; background: white; padding: 20px; border-radius: 60px; display: inline-block; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 32px; border-radius: 48px; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
+        .back-btn { background: none; border: none; color: #2563eb; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-weight: 600; }
+        .back-btn:hover { color: #1d4ed8; }
+        .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; }
+        .stat-card { background: #f1f5f9; padding: 20px; border-radius: 24px; text-align: center; }
+        .stat-card i { font-size: 2rem; color: #2563eb; }
+        .commission-badge { background: #fee2e2; color: #dc2626; padding: 4px 12px; border-radius: 60px; font-size: 0.9rem; display: inline-block; margin-top: 8px; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+        .admin-table th, .admin-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+        .admin-table th { background: #f1f5f9; font-weight: 600; }
+        .admin-actions { display: flex; gap: 8px; justify-content: center; }
+        .password-input { max-width: 300px; margin: 20px auto; }
+        .image-preview { width: 100px; height: 100px; object-fit: cover; border-radius: 16px; margin: 8px; border: 2px solid #e2e8f0; }
+        .image-gallery { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+        @media (max-width: 600px) { #app { padding: 16px; border-radius: 32px; } h1 { font-size: 2rem; } .choice-grid { grid-template-columns: 1fr; } .search-bar { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Section 0: اختيار نوع المستخدم -->
+        <section id="choiceSection" class="section active">
+            <div class="text-center">
+                <h1>حِرفي</h1>
+                <p class="subtitle">أول منصة سورية تجمع الحرفيين والزبائن</p>
+            </div>
+            <div class="choice-grid">
+                <div class="choice-card" onclick="window.selectUserType('craftsman')">
+                    <i class="fas fa-tools"></i>
+                    <h3>أنا حرفي</h3>
+                    <p>اعرض خدماتك، واستقبل طلبات من زبائن قريبين منك</p>
+                </div>
+                <div class="choice-card" onclick="window.selectUserType('client')">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>أريد حرفي</h3>
+                    <p>ابحث عن أقرب حرفي موثوق لإنجاز عملك</p>
+                </div>
+            </div>
+            <div style="margin-top: 32px; text-align: center;">
+                <small style="color:#94a3b8;">انضم إلينا وسهل حياتك اليومية</small>
+                <!-- تم إزالة زر لوحة الإدارة من هنا -->
+            </div>
+        </section>
+
+        <!-- Section Admin Login (مخفي، يظهر فقط عبر ?admin) -->
+        <section id="adminLoginSection" class="section">
+            <button class="back-btn" onclick="window.showChoice()"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+            <h2 class="text-center">دخول المسؤول</h2>
+            <div class="password-input">
+                <input type="password" id="adminPassword" placeholder="كلمة المرور">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="window.adminLogin()">دخول</button>
+        </section>
+
+        <!-- Section Admin Dashboard (مخفي) -->
+        <section id="adminDashboardSection" class="section">
+            <button class="back-btn" onclick="window.showChoice()"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+            <h2>لوحة التحكم - الطلبات المعلقة</h2>
+            <div id="pendingRequestsTable">
+                <!-- يتم تعبئتها بالجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- Section 1: حرفي - تسجيل الدخول أو إنشاء حساب -->
+        <section id="craftsmanAuthSection" class="section">
+            <button class="back-btn" onclick="window.showChoice()"><i class="fas fa-arrow-right"></i> العودة</button>
+            <h2>مرحباً أيها الحرفي</h2>
+            <div style="display: flex; gap: 16px; margin: 32px 0;">
+                <button class="btn btn-primary btn-block" onclick="window.showCraftsmanLogin()">تسجيل دخول</button>
+                <button class="btn btn-outline btn-block" onclick="window.showCraftsmanRegister()">حساب جديد</button>
+            </div>
+
+            <!-- تسجيل الدخول -->
+            <div id="craftsmanLoginForm" style="display: none;">
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="loginPhone" placeholder="09xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="******">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="window.craftsmanLogin()">دخول</button>
+            </div>
+
+            <!-- تسجيل جديد مع رفع الصور وإضافة الموقع -->
+            <div id="craftsmanRegisterForm" style="display: none;">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="regName" placeholder="محمد أحمد">
+                </div>
+                <div class="form-group">
+                    <label>المهنة</label>
+                    <select id="regProfession">
+                        <option value="">اختر المهنة</option>
+                        <option value="سباك">سباك</option>
+                        <option value="كهربائي">كهربائي</option>
+                        <option value="نجار">نجار</option>
+                        <option value="حداد">حداد</option>
+                        <option value="دهان">دهان</option>
+                        <option value="بلاط">بلاط</option>
+                        <option value="مصلح أجهزة">مصلح أجهزة</option>
+                        <option value="تبريد وتكييف">تبريد وتكييف</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المنطقة (وصف دقيق للموقع)</label>
+                    <input type="text" id="regLocation" placeholder="مثال: شارع الحمرا، بناء رقم 5، دمشق">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (للتواصل)</label>
+                    <input type="tel" id="regPhone" placeholder="09xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" placeholder="أدخل كلمة سر">
+                </div>
+                <div class="form-group">
+                    <label>صور لخدماتك (يمكن اختيار أكثر من صورة)</label>
+                    <input type="file" id="regImages" accept="image/*" multiple>
+                    <div id="imagePreviewContainer" class="image-gallery"></div>
+                </div>
+                <div class="form-group">
+                    <label>وصف مختصر لخبراتك</label>
+                    <textarea id="regBio" rows="3" placeholder="خبرة 10 سنوات في السباكة..."></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="window.craftsmanRegister()">تسجيل والانتقال للدفع</button>
+            </div>
+        </section>
+
+        <!-- Section 2: صفحة دفع الاشتراك للحرفي (75,000 ل.س) -->
+        <section id="paymentSection" class="section">
+            <button class="back-btn" onclick="window.backToCraftsmanAuth()"><i class="fas fa-arrow-right"></i> رجوع</button>
+            <h2>تفعيل اشتراكك الشهري</h2>
+            <p class="subtitle">لكي يظهر ملفك للزبائن، يجب تفعيل اشتراكك الشهري (75,000 ل.س)</p>
+
+            <div class="payment-card">
+                <i class="fas fa-mobile-alt" style="font-size: 3rem; color: #2563eb;"></i>
+                <h3>ادفع عبر سيريتل كاش</h3>
+                <div class="syriatel-number">0981593187</div>
+                <p>١. افتح تطبيق سيريتل كاش<br>٢. حول المبلغ 75,000 ل.س إلى الرقم أعلاه<br>٣. أدخل رمز العملية ثم اضغط تأكيد</p>
+
+                <div class="confirm-payment">
+                    <input type="text" id="paymentRef" placeholder="رمز العملية" style="margin-bottom: 16px;">
+                    <button class="btn btn-primary btn-block" onclick="window.submitPaymentRequest()">إرسال طلب التفعيل</button>
+                </div>
+                <p class="commission-badge" style="margin-top:16px;">⚠️ بعد الإرسال، سيتم مراجعة طلبك من قبل الإدارة خلال ساعات.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: لوحة تحكم الحرفي (بعد التفعيل) -->
+        <section id="craftsmanDashboardSection" class="section">
+            <button class="back-btn" onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</button>
+            <h2>مرحباً <span id="craftsmanName"></span> 👋</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>0</h3>
+                    <p>مشاهدة الملف</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>0</h3>
+                    <p>طلبات واردة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h4>جديد</h4>
+                    <p>التقييم</p>
+                </div>
+            </div>
+            <h3>طلبات الخدمة الأخيرة</h3>
+            <div id="requestsList" style="background: #f8fafc; border-radius: 24px; padding: 16px; margin-top: 16px;">
+                <p>لا توجد طلبات حتى الآن</p>
+            </div>
+        </section>
+
+        <!-- Section 4: صفحة العميل (بحث) -->
+        <section id="clientSearchSection" class="section">
+            <button class="back-btn" onclick="window.showChoice()"><i class="fas fa-arrow-right"></i> العودة</button>
+            <h2>ابحث عن حرفي قريب منك</h2>
+
+            <div class="search-bar">
+                <select id="searchProfession">
+                    <option value="">كل المهن</option>
+                    <option value="سباك">سباك</option>
+                    <option value="كهربائي">كهربائي</option>
+                    <option value="نجار">نجار</option>
+                    <option value="حداد">حداد</option>
+                    <option value="دهان">دهان</option>
+                    <option value="بلاط">بلاط</option>
+                    <option value="مصلح أجهزة">مصلح أجهزة</option>
+                    <option value="تبريد وتكييف">تبريد وتكييف</option>
+                </select>
+                <input type="text" id="searchArea" placeholder="المنطقة (مثل المزة)">
+                <button onclick="window.searchCraftsmen()"><i class="fas fa-search"></i> بحث</button>
+            </div>
+
+            <div id="resultsCount" class="mb-2"></div>
+            <div id="craftsmenList" class="craftsmen-grid">
+                <!-- ستنشأ ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- Modal دفع العمولة (5,000 ل.س) قبل عرض بيانات التواصل -->
+        <div id="commissionModal" class="modal">
+            <div class="modal-content">
+                <i class="fas fa-times" style="float: left; font-size: 1.5rem; cursor: pointer;" onclick="window.closeCommissionModal()"></i>
+                <i class="fas fa-hand-holding-usd" style="font-size: 3rem; color: #2563eb; margin-bottom: 16px;"></i>
+                <h3>عمولة المنصة</h3>
+                <p>للتواصل مع هذا الحرفي، يرجى دفع عمولة بسيطة قيمتها <strong>5,000 ل.س</strong> (مرة واحدة لكل حرفي).</p>
+                <div class="payment-card" style="margin:16px 0; padding:16px;">
+                    <div class="syriatel-number" style="font-size:1.8rem;">0981593187</div>
+                    <p>حول المبلغ وأدخل رمز العملية</p>
+                    <input type="text" id="commissionRef" placeholder="رمز العملية" style="margin:8px 0;">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="window.payCommission()">تأكيد الدفع</button>
+                <button class="btn btn-outline btn-block" onclick="window.closeCommissionModal()">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- Modal عرض بيانات الحرفي بعد الدفع -->
+        <div id="craftsmanModal" class="modal">
+            <div class="modal-content">
+                <i class="fas fa-times" style="float: left; font-size: 1.5rem; cursor: pointer;" onclick="window.closeCraftsmanModal()"></i>
+                <div id="modalImages" class="image-gallery"></div>
+                <h3 id="modalName">أبو محمد</h3>
+                <div class="craft-meta"><i class="fas fa-briefcase"></i> <span id="modalProfession">سباك</span></div>
+                <div class="craft-meta"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation">المزة</span></div>
+                <div class="rating"><i class="fas fa-star"></i> <span id="modalRating">4.8 (15 تقييم)</span></div>
+                <p id="modalBio">خبرة طويلة...</p>
+                <div class="flex" style="justify-content: center; margin: 16px 0;">
+                    <a id="whatsappLink" href="#" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp"></i> واتساب</a>
+                    <button class="btn btn-outline" onclick="window.callCraftsman()"><i class="fas fa-phone"></i> اتصال</button>
+                </div>
+                <button class="btn btn-block" onclick="window.closeCraftsmanModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== قاعدة البيانات ====================
+            let craftsmen = JSON.parse(localStorage.getItem('craftsmen')) || [];
+            let pendingRequests = JSON.parse(localStorage.getItem('pendingRequests')) || [];
+            let currentCraftsmanId = localStorage.getItem('currentCraftsmanId') || null;
+            let clientPaid = JSON.parse(localStorage.getItem('clientPaid')) || {};
+
+            const ADMIN_PASSWORD = 'admin123';
+
+            // دالة مساعدة لحفظ جميع البيانات
+            function saveData() {
+                localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+                localStor
